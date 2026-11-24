@@ -1,6 +1,6 @@
 # Project R506 - Yanis, Ashley & Gabriel
 
-# Setup (with nix)
+# Setup (with [nix](https://nixos.org/download/))
 ```bash
 git clone <thisrepo>
 nix-shell
