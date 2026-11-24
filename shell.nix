@@ -30,6 +30,7 @@ pkgs.mkShell {
 
     pkgs.ffmpeg
     pkgs.libsndfile
+    pkgs.sox
 
     pkgs.python3Packages.tkinter
   ];
