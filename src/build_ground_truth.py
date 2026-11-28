@@ -10,10 +10,7 @@ import csv
 import glob
 import os
 
-from common_source import DATASET_DIR, is_close, is_Xtime, read_value
-
-OUTPUT_THING_IDK = "data/processed/ground_truth.csv"
-
+from common_source import DATASET_DIR, GROUND_TRUTH_CSV, is_close, is_Xtime, read_value
 
 
 def main():
@@ -45,8 +42,8 @@ def main():
             }
         )
 
-    os.makedirs(os.path.dirname(OUTPUT_THING_IDK), exist_ok=True)
-    with open(OUTPUT_THING_IDK, "w", newline="") as f:
+    os.makedirs(os.path.dirname(GROUND_TRUTH_CSV), exist_ok=True)
+    with open(GROUND_TRUTH_CSV, "w", newline="") as f:
         writer = csv.DictWriter(
             f, fieldnames=["name","audio_path","bpm_v1","bpm_v2","genre"]
         )
@@ -59,7 +56,7 @@ def main():
     print(f"dropped {len(dropped)} tracks:")
     for name, v1, v2 in dropped:
         print(f"  {name} v1={v1} v2={v2}")
-    print(f"kept {len(rows)} files {OUTPUT_THING_IDK}")
+    print(f"kept {len(rows)} files {GROUND_TRUTH_CSV}")
 
 
 if __name__ == "__main__":

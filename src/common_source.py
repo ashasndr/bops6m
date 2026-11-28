@@ -4,6 +4,7 @@
 """
 
 DATASET_DIR = "giantsteps-tempo-dataset"
+GROUND_TRUTH_CSV = "data/processed/ground_truth.csv"
 
 # mirex standard tolerance for tempo estimation
 TOLERANCE = 0.04
