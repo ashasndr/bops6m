@@ -1,6 +1,6 @@
 # Project R506 - Yanis, Ashley & Gabriel
 
-# Setup (with [nix](https://nixos.org/download/))
+## Setup (with [nix](https://nixos.org/download/))
 ```bash
 git clone <thisrepo>
 nix-shell
@@ -12,6 +12,6 @@ sed -i 's|#!/bin/bash -|#!/usr/bin/env bash|g' *.sh
 
 Do make sure you are in the right repo, since you're pulling another one in this
 
-# Data:
+## Data:
 The dataset is from:
 https://github.com/GiantSteps/giantsteps-tempo-dataset
