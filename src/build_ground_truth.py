@@ -10,12 +10,9 @@ import csv
 import glob
 import os
 
+from common_source import DATASET_DIR, TOLERANCE
 
-DATASET_DIR = "giantsteps-tempo-dataset"
 OUTPUT_THING_IDK = "data/processed/ground_truth.csv"
-
-# mirex standard tolerance for tempo estimation
-TOLERANCE = 0.04
 
 
 def is_close(a, b) -> bool:
