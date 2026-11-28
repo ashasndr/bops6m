@@ -10,27 +10,10 @@ import csv
 import glob
 import os
 
-from common_source import DATASET_DIR, TOLERANCE
+from common_source import DATASET_DIR, is_close, is_Xtime, read_value
 
 OUTPUT_THING_IDK = "data/processed/ground_truth.csv"
 
-
-def is_close(a, b) -> bool:
-    """true if a is within tolerance of b"""
-    return abs(a - b) / b <= TOLERANCE
-
-
-def is_Xtime(a, b) -> bool:
-    """true if a is a halftime/doubletime (or third/triple) version of b"""
-    for f in (2,3, 1/3, 1/2):
-        if (is_close(a, b*f)):
-            return True
-    return False
-
-
-def read_value(path) -> str:
-    with open(path) as f:
-        return f.read().strip()
 
 
 def main():

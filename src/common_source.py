@@ -7,3 +7,20 @@ DATASET_DIR = "giantsteps-tempo-dataset"
 
 # mirex standard tolerance for tempo estimation
 TOLERANCE = 0.04
+
+def is_close(a, b) -> bool:
+    """true if a is within tolerance of b"""
+    return abs(a - b) / b <= TOLERANCE
+
+
+def is_Xtime(a, b) -> bool:
+    """true if a is a halftime/doubletime (or third/triple) version of b"""
+    for f in (2,3, 1/3, 1/2):
+        if (is_close(a, b*f)):
+            return True
+    return False
+
+
+def read_value(path) -> str:
+    with open(path) as f:
+        return f.read().strip()
