@@ -12,6 +12,13 @@ sed -i 's|#!/bin/bash -|#!/usr/bin/env bash|g' *.sh
 
 Do make sure you are in the right repo, since you're pulling another one in this
 
+## Usage:
+```bash
+# first step: build a file with both the v1 dataset and v2 dataset
+./src/build_ground_truth.py
+
+```
+
 ## Data:
 The dataset is from:
 https://github.com/GiantSteps/giantsteps-tempo-dataset
