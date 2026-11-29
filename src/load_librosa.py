@@ -12,14 +12,19 @@ import os
 import librosa
 import numpy as np
 
-from common_source import GROUND_TRUTH_CSV, ONSET_CACHE_DIR
-
-SAMPLE_RATE = 22050
+from common_source import (
+    GROUND_TRUTH_CSV,
+    HOP_LENGTH,
+    ONSET_CACHE_DIR,
+    SAMPLE_RATE,
+)
 
 
 def onset_envelope(audio_path):
     y, sr = librosa.load(audio_path, sr=SAMPLE_RATE, mono=True)
-    return librosa.onset.onset_strength(y=y, sr=sr)
+    # hop_length must be explicit, it sets the frame rate of the envelope and
+    # therefore the bpm resolution of every estimator
+    return librosa.onset.onset_strength(y=y, sr=sr, hop_length=HOP_LENGTH)
 
 
 def main():
