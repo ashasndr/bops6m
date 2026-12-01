@@ -31,3 +31,14 @@ def is_Xtime(a, b) -> bool:
 def read_value(path) -> str:
     with open(path) as f:
         return f.read().strip()
+
+
+def env_lo_hi(env, frame_rate, bpm_max, bpm_min):
+    """
+        returns all shared values for all 3 estimators
+    """
+    lo = math.ceil(60 * frame_rate / bpm_max)
+    hi = math.floor(60 * frame_rate / bpm_min)
+    # hi -> largest lag = slowest tempo, lo vice versa
+    e = env - env.mean()
+    return e, lo, hi #alohaii reference
