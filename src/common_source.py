@@ -18,8 +18,11 @@ FRAME_RATE = SAMPLE_RATE / HOP_LENGTH
 ONSET_CACHE_DIR = f"data/processed/librosa_bins_sr{SAMPLE_RATE}_hop{HOP_LENGTH}"
 
 # how much weight each harmonic gets when scoring a candidate tempo.
-# a real tempo also shows energy at 2x and 3x, a half-tempo does not
-HARMONIC_WEIGHTS = ((1.0, 1), (0.5, 2), (0.33, 3))
+HARMONIC_WEIGHTS = (
+    (1.0, 1),
+    (0.5, 2),
+    (0.33, 3)
+)
 
 # mirex standard tolerance for tempo estimation
 TOLERANCE = 0.04
