@@ -92,3 +92,16 @@ def peak_is_suspicious(score, i, margin=None) -> bool:
     peak = np.max(score) - baseline
     reaches_high_peak = (score[i] - baseline) / peak < MINIMUM_PEAK_NON_SUS
     return (reaches_high_peak or peak <= 0)
+
+
+def weigh_with_harmonics(curve, lags):
+    """
+        scores every candidate latency( or lag) with its own value plus a fraction of its
+        harmonics, so a real tempo beats its own half tempo
+    """
+    score = np.zeros(len(lags))
+    for weight, mult in HARMONIC_WEIGHTS:
+        harmonic_lags = lags * mult
+        inside = harmonic_lags < len(curve)
+        score[inside] += weight * curve[harmonic_lags[inside]]
+    return score
