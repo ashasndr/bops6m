@@ -4,19 +4,21 @@ set -euo pipefail
 
 DOWNLOAD_DIR="./data/raw"
 
-if [[ -z "$1" ]]; then
-    echo "[err] please provide a url"
+if [[ $# -eq 0 ]]; then
+    echo "[err] please provide at least one url"
     exit 1
 fi
 
-link="$1"
+for link in "$@"; do
+    if [[ ! "$link" =~ ^https?:// ]]; then
+        echo "[err] please provide a valid url: $link"
+        exit 1
+    fi
+done
 
-if [[ ! "$link" =~ ^https?:// ]]; then
-  echo "[err] please provide a valid url"
-  exit 1
-fi
-
-yt-dlp --progress --no-warnings -qxP "$DOWNLOAD_DIR" "$link"
-filename=$(ls -A1t "$DOWNLOAD_DIR" | head -n 1)
-python3 ./src/estimate.py "$DOWNLOAD_DIR/$filename"
-rm "$DOWNLOAD_DIR/$filename"
+for link in "$@"; do
+    yt-dlp --progress --no-warnings -qxP "$DOWNLOAD_DIR" "$link"
+    filename=$(ls -A1t "$DOWNLOAD_DIR" | head -n 1)
+    python3 ./src/estimate.py "$DOWNLOAD_DIR/$filename"
+    rm "$DOWNLOAD_DIR/$filename"
+done
