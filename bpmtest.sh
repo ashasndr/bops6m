@@ -16,9 +16,12 @@ for link in "$@"; do
     fi
 done
 
+files=()
 for link in "$@"; do
     yt-dlp --progress --no-warnings -qxP "$DOWNLOAD_DIR" "$link"
     filename=$(ls -A1t "$DOWNLOAD_DIR" | head -n 1)
-    python3 ./src/estimate.py "$DOWNLOAD_DIR/$filename"
-    rm "$DOWNLOAD_DIR/$filename"
+    files+=("$DOWNLOAD_DIR/$filename")
 done
+
+python3 ./src/estimate.py "${files[@]}"
+rm "${files[@]}"
