@@ -28,6 +28,7 @@ pkgs.mkShell {
   buildInputs = [
     python
 
+    pkgs.yt-dlp-light
     pkgs.ffmpeg
     pkgs.libsndfile
     pkgs.sox
