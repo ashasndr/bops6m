@@ -11,13 +11,20 @@ import sys
 
 import numpy as np
 
-from common_source import FRAME_RATE, GROUND_TRUTH_CSV, ONSET_CACHE_DIR
+from common_source import (
+    FRAME_RATE,
+    GROUND_TRUTH_CSV,
+    MAX_BPM,
+    MIN_BPM,
+    ONSET_CACHE_DIR
+)
 from estimators import (
     estimate_autocorrelation,
     estimate_envelope_spectrum,
-    estimate_peaks,
+    estimate_peaks
 )
 from load_librosa import onset_envelope
+
 
 ESTIMATORS = (
     ("autocorrelation", estimate_autocorrelation),
@@ -28,11 +35,22 @@ ESTIMATORS = (
 DATASET_CSV = "results/estimations.csv"
 CUSTOM_CSV = "results/estimations_custom.csv"
 
-def estimate_all(envelope) -> dict:
+BPM_MAX_CUSTOM = 220
+BPM_MIN_CUSTOM = 60
+
+def estimate_all(envelope, bpm_max, bpm_min) -> dict:
     """
         runs the three estimators on one envelope and returns a bpm per method
     """
-    return {name: round(float(function_name(envelope, FRAME_RATE)), 2) for name, function_name in ESTIMATORS}
+    return {
+        name: round(
+            float(
+                function_name(envelope, FRAME_RATE, bpm_max=bpm_max, bpm_min=bpm_min)
+            ),
+            2,
+        )
+        for name, function_name in ESTIMATORS
+    }
 
 
 def dataset_rows():
@@ -52,7 +70,7 @@ def dataset_rows():
             "bpm_v1": track["bpm_v1"],
             "bpm_v2": track["bpm_v2"]
         }
-        row.update(estimate_all(np.load(cache_path)))
+        row.update(estimate_all(np.load(cache_path), MAX_BPM, MIN_BPM))
         yield row
 
 
@@ -62,10 +80,10 @@ def custom_rows(paths):
     """
     for path in paths:
         if not os.path.exists(path):
-            print(f"  skipped {path}, file not found")
+            print(f"skipped {path}, file not found")
             continue
         row = {"name": os.path.basename(path), "bpm_v1": "", "bpm_v2": ""}
-        row.update(estimate_all(onset_envelope(path)))
+        row.update(estimate_all(onset_envelope(path), BPM_MAX_CUSTOM, BPM_MIN_CUSTOM))
         yield row
 
 

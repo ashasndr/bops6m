@@ -28,10 +28,9 @@ HARMONIC_WEIGHTS = (
 TOLERANCE = 0.04
 MINIMUM_PEAK_NON_SUS = 0.5
 
-MIN_BPM = 60
-MAX_BPM = 230
-# completely arbitrary values that more or less represent
-# the music i listen to
+MIN_BPM = 62
+MAX_BPM = 198
+# max and mins of the dataset (that have been annotated by hand)
 
 def is_close(a, b) -> bool:
     """
