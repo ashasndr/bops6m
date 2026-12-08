@@ -11,18 +11,20 @@ import sys
 
 import numpy as np
 
-from common_source import FRAME_RATE, GROUND_TRUTH_CSV, ONSET_CACHE_DIR
+from common_source import (
+    FRAME_RATE,
+    GROUND_TRUTH_CSV,
+    MAX_BPM,
+    MIN_BPM,
+    ONSET_CACHE_DIR
+)
 from estimators import (
     estimate_autocorrelation,
     estimate_envelope_spectrum,
-    estimate_peaks,
+    estimate_peaks
 )
 from load_librosa import onset_envelope
 
-from common_source import (
-    MAX_BPM,
-    MIN_BPM
-)
 
 ESTIMATORS = (
     ("autocorrelation", estimate_autocorrelation),
@@ -40,7 +42,15 @@ def estimate_all(envelope, bpm_max, bpm_min) -> dict:
     """
         runs the three estimators on one envelope and returns a bpm per method
     """
-    return {name: round(float(function_name(envelope, FRAME_RATE, bpm_max=bpm_max, bpm_min=bpm_min)), 2) for name, function_name in ESTIMATORS}
+    return {
+        name: round(
+            float(
+                function_name(envelope, FRAME_RATE, bpm_max=bpm_max, bpm_min=bpm_min)
+            ),
+            2,
+        )
+        for name, function_name in ESTIMATORS
+    }
 
 
 def dataset_rows():
