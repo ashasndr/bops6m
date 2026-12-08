@@ -19,6 +19,8 @@ let
     # misc
     tqdm
     ipython
+    jupyter
+    notebook
     pytest
   ]);
 in
@@ -43,5 +45,6 @@ pkgs.mkShell {
     export PYTHONPATH="$PWD/src:$PYTHONPATH"
     mkdir -p .cache data/raw data/processed results
     echo "bpm-estimation — $(python --version)"
+    echo "$(which python3)"
   '';
 }
