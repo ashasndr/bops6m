@@ -7,6 +7,10 @@ This project was made in an academic context at the University of Rennes for our
 git clone https://github.com/ashasndr/bops6m.git
 cd bops6m
 nix-shell
+```
+
+Dataset setup (optional, but if needed):
+```bash
 git clone https://github.com/GiantSteps/giantsteps-tempo-dataset.git
 cd giantsteps-tempo-dataset  # this is already in the gitignore btw
 sed -i 's|#!/bin/bash -|#!/usr/bin/env bash|g' *.sh 
