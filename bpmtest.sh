@@ -9,15 +9,22 @@ if [[ $# -eq 0 ]]; then
     exit 1
 fi
 
+links=()
 for link in "$@"; do
-    if [[ ! "$link" =~ ^https?:// ]]; then
-        echo "[err] please provide a valid url: $link"
+    if [[ "$link" == yt:* ]]; then
+        query="${link#yt:}"
+        query="${query# }"
+        links+=("ytsearch1:$query")
+    elif [[ "$link" =~ ^https?:// ]]; then
+        links+=("$link")
+    else
+        echo "[err] please provide a valid url or \"yt: query\": $link"
         exit 1
     fi
 done
 
 files=()
-for link in "$@"; do
+for link in "${links[@]}"; do
     yt-dlp --progress --no-warnings -qxP "$DOWNLOAD_DIR" "$link"
     filename=$(ls -A1t "$DOWNLOAD_DIR" | head -n 1)
     files+=("$DOWNLOAD_DIR/$filename")
