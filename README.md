@@ -31,6 +31,7 @@ Do make sure you are in the right repo, since you're pulling another one in this
 The data from the audios will be stored in `./results/estimations_custom.csv`
 
 ### Extra: get via link(s) or youtube query(ies)
+This uses yt-dlp, included in the nix shell but you can also install it with the package manager of your choice.
 ```bash
 ./bpmtest.sh "https://youtu.be/GDYVdDHIZ8A"
 ```
