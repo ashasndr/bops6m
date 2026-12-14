@@ -128,3 +128,47 @@ def estimate_peaks(envelope, frame_rate, bpm_min=MIN_BPM, bpm_max=MAX_BPM) -> fl
     best_index = int(np.argmax(score))
     best_lag = lags[best_index] + parabolic_offset(score, best_index)
     return 60 * frame_rate / best_lag
+
+
+def estimate_confidence(autocorr_bpm, envelope_bpm, peaks_bpm, tolerance=0.04) -> int:
+    """
+        Confidence score (0-100): how much the three estimators corroborate each other,
+        weighted by each method's own reliability (peaks > envelope > autocorr, based on
+        their measured accuracy against ground truth).
+    """
+    methods = {
+        "peaks": (peaks_bpm, 0.81),
+        "envelope": (envelope_bpm, 0.61),
+        "autocorr": (autocorr_bpm, 0.51),
+    }
+    valid = {k: (v, w) for k, (v, w) in methods.items() if not np.isnan(v)}
+
+    if not valid:
+        return 0
+
+    def agree(a, b):
+        # tempo estimators often lock onto double or half the true tempo, so that
+        # counts as agreement too, not just a direct match
+        return any(abs(a - b * mult) <= tolerance * b * mult for mult in (0.5, 1, 2))
+
+    if len(valid) == 1:
+        (_, weight), = valid.values()
+        return round(100 * weight)
+
+    names = list(valid)
+    weighted_agreement, total_weight = 0.0, 0.0
+    for i, n1 in enumerate(names):
+        for n2 in names[i + 1:]:
+            v1, w1 = valid[n1]
+            v2, w2 = valid[n2]
+            pair_weight = w1 * w2
+            total_weight += pair_weight
+            if agree(v1, v2):
+                weighted_agreement += pair_weight
+
+    agreement_score = weighted_agreement / total_weight
+    best_weight = max(w for _, w in valid.values())
+
+    # some credit for using the best available method on its own, most of it
+    # for how much the methods actually corroborate each other
+    return round(100 * (0.3 * best_weight + 0.7 * agreement_score))
