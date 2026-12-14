@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eEuo pipefail
 # quit on any error ^
+
+yt-dlp --version >/dev/null
 
 DOWNLOAD_DIR="./data/raw"
 
