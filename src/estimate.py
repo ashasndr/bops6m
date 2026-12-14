@@ -21,7 +21,8 @@ from common_source import (
 from estimators import (
     estimate_autocorrelation,
     estimate_envelope_spectrum,
-    estimate_peaks
+    estimate_peaks,
+    estimate_confidence
 )
 from load_librosa import onset_envelope
 
@@ -40,9 +41,9 @@ BPM_MIN_CUSTOM = 60
 
 def estimate_all(envelope, bpm_max, bpm_min) -> dict:
     """
-        runs the three estimators on one envelope and returns a bpm per method
+        runs the three estimators on one envelope and returns a bpm per method plus confidence
     """
-    return {
+    results = {
         name: round(
             float(
                 function_name(envelope, FRAME_RATE, bpm_max=bpm_max, bpm_min=bpm_min)
@@ -51,6 +52,16 @@ def estimate_all(envelope, bpm_max, bpm_min) -> dict:
         )
         for name, function_name in ESTIMATORS
     }
+
+    # Add confidence score (peaks is the final result, confidence shows how much methods agree)
+    confidence = estimate_confidence(
+        results["autocorrelation"],
+        results["envelope_spectrum"],
+        results["peaks"]
+    )
+    results["confidence"] = confidence
+
+    return results
 
 
 def dataset_rows():
@@ -96,14 +107,14 @@ def main():
         rows, out_path = dataset_rows(), DATASET_CSV
 
     methods = [name for name, _ in ESTIMATORS]
-    fieldnames = ["name", "bpm_v1", "bpm_v2"] + methods
+    fieldnames = ["name", "bpm_v1", "bpm_v2"] + methods + ["confidence"]
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     written = 0
 
-    header = f"{'name':28s}" + "".join(f"{m:>19s}" for m in methods)
+    header = f"{'name':28s}" + "".join(f"{m:>19s}" for m in methods) + f"{'confidence':>12s}"
     print(header)
-    print("-=" * (len(header)//2) + "-")
+    print("-=" * (len(header)//2 + 5) + "-")
 
     with open(out_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -112,7 +123,7 @@ def main():
         for row in rows:
             writer.writerow(row)
             written += 1
-            print(f"{row['name']:28s}" + "".join(f"{row[m]:19.2f}" for m in methods))
+            print(f"{row['name']:28s}" + "".join(f"{row[m]:19.2f}" for m in methods) + f"{row['confidence']:12d}%")
 
     print(f"\nwrote {written} estimations to {out_path}")
 
