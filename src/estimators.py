@@ -137,9 +137,9 @@ def estimate_confidence(autocorr_bpm, envelope_bpm, peaks_bpm, tolerance=0.04) -
         their measured accuracy against ground truth).
     """
     methods = {
-        "peaks": (peaks_bpm, 0.81),
-        "envelope": (envelope_bpm, 0.61),
-        "autocorr": (autocorr_bpm, 0.51),
+        "peaks": (peaks_bpm, 0.849),
+        "envelope": (envelope_bpm, 0.697),
+        "autocorr": (autocorr_bpm, 0.564),
     }
     valid = {k: (v, w) for k, (v, w) in methods.items() if not np.isnan(v)}
 
