@@ -3,3 +3,4 @@ giantsteps-tempo-dataset/*
 giantsteps-tempo-dataset/.git
 # ok shit will still be annotated as changed just make sure you're in the right repo ig T-T
 .cache
+__pycache__
