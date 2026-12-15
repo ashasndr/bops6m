@@ -6,6 +6,8 @@ yt-dlp --version >/dev/null
 
 DOWNLOAD_DIR="./data/raw"
 
+echo "DISCLAIMER: Any file downloaded must only be used for personal usage and must not be shared in any way unless you have the legal rights to do so."
+
 if [[ $# -eq 0 ]]; then
     echo "[err] please provide at least one url"
     exit 1
@@ -27,7 +29,7 @@ done
 
 files=()
 for link in "${links[@]}"; do
-    yt-dlp --progress --no-warnings -qxP "$DOWNLOAD_DIR" "$link"
+    yt-dlp --progress --no-warnings -o "%(title)s.%(ext)s" -qxP "$DOWNLOAD_DIR" "$link"
     filename=$(ls -A1t "$DOWNLOAD_DIR" | head -n 1)
     files+=("$DOWNLOAD_DIR/$filename")
 done
