@@ -1,4 +1,4 @@
-# Project R506 - Yanis, Ashley & Gabriel
+# Bops6M - Gabriel, Ashley & Yanis - BPM detection project & comparison
 The aim of this project is to create a tool to detect the BPM of a track without any machine learning using three different methods (autocorrelation, fourier envelopes, and peaks) and to then compare the quality of the results given for each method.
 This project was made in an academic context at the University of Rennes for our fifth semester in the context of "R5.C.06 - Exploitation de la base de données".
 
