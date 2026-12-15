@@ -39,6 +39,10 @@ CUSTOM_CSV = "results/estimations_custom.csv"
 BPM_MAX_CUSTOM = 220
 BPM_MIN_CUSTOM = 60
 
+# for display, crop past this much chars:
+NAME_WIDTH = 67
+
+
 def estimate_all(envelope, bpm_max, bpm_min) -> dict:
     """
         runs the three estimators on one envelope and returns a bpm per method plus confidence
@@ -112,7 +116,7 @@ def main():
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     written = 0
 
-    header = f"{'name':28s}" + "".join(f"{m:>19s}" for m in methods) + f"{'confidence':>12s}"
+    header = f"{'name':{NAME_WIDTH}s}" + "".join(f"{m:>19s}" for m in methods) + f"{'confidence':>12s}"
     print(header)
     print("-=" * (len(header)//2 + 5) + "-")
 
@@ -123,7 +127,8 @@ def main():
         for row in rows:
             writer.writerow(row)
             written += 1
-            print(f"{row['name']:28s}" + "".join(f"{row[m]:19.2f}" for m in methods) + f"{row['confidence']:12d}%")
+            name = row["name"][:NAME_WIDTH]
+            print(f"{name:{NAME_WIDTH}s}" + "".join(f"{row[m]:19.2f}" for m in methods) + f"{row['confidence']:12d}%")
 
     print(f"\nwrote {written} estimations to {out_path}")
 
